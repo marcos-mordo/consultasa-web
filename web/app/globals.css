@@ -1,0 +1,128 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-serif-4), ui-serif, Georgia, serif;
+
+  /* Tinta y azul marino: confianza, sobriedad. Latón: acento de firma profesional. */
+  --color-tinta: #14202e;
+  --color-marino: #1b3a5c;
+  --color-marino-claro: #2b5480;
+  --color-laton: #8a6a2c;
+  --color-laton-claro: #c9a55a;
+  --color-papel: #f6f3ee;
+  --color-linea: #e3ddd2;
+  --color-gris: #5b6672;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    background: #fff;
+    color: var(--color-tinta);
+    font-feature-settings: 'cv11', 'ss01';
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+    letter-spacing: -0.01em;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-laton);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  ::selection {
+    background: #ead9b2;
+  }
+}
+
+@layer components {
+  .contenedor {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+  }
+  .eyebrow {
+    @apply text-xs font-semibold tracking-[0.18em] text-laton uppercase;
+  }
+  .btn-primario,
+  .btn-secundario,
+  .btn-claro,
+  .btn-borde-claro {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-sm px-5 py-2.5 text-sm font-semibold whitespace-nowrap transition-colors;
+  }
+  .btn-primario {
+    @apply bg-marino text-white hover:bg-tinta;
+  }
+  .btn-secundario {
+    @apply border border-marino/30 text-marino hover:border-marino hover:bg-marino/5;
+  }
+  .btn-claro {
+    @apply bg-white text-marino hover:bg-papel;
+  }
+  .btn-borde-claro {
+    @apply border border-white/35 text-white hover:border-white hover:bg-white/10;
+  }
+  .enlace,
+  .prosa a {
+    @apply font-medium text-marino underline decoration-laton/50 underline-offset-4 hover:decoration-laton;
+  }
+  /* Texto largo (servicios, publicaciones, legales). */
+  .prosa {
+    @apply max-w-[68ch] text-[1.0625rem] leading-relaxed text-tinta/90;
+  }
+  .prosa > * + * {
+    @apply mt-5;
+  }
+  .prosa h2 {
+    @apply mt-12 text-2xl font-semibold text-tinta;
+  }
+  .prosa h3 {
+    @apply mt-8 text-xl font-semibold text-tinta;
+  }
+  .prosa ul {
+    @apply list-none space-y-2 pl-0;
+  }
+  .prosa ul > li {
+    @apply relative pl-6;
+  }
+  .prosa ul > li::before {
+    content: '';
+    @apply absolute top-[0.7em] left-0 h-px w-3 bg-laton;
+  }
+  .prosa ol {
+    @apply list-decimal space-y-2 pl-6 marker:font-semibold marker:text-laton;
+  }
+  .prosa strong {
+    @apply font-semibold text-tinta;
+  }
+  .campo {
+    @apply mt-1.5 block w-full rounded-sm border border-linea bg-white px-3 py-2.5 text-base text-tinta shadow-xs transition-colors placeholder:text-gris/70 hover:border-gris/50 focus:border-marino focus:ring-2 focus:ring-marino/15 focus:outline-none;
+  }
+  .etiqueta {
+    @apply block text-sm font-medium text-tinta;
+  }
+  /* Trama arquitectónica de fondo (cuadrícula fina). */
+  .trama {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
